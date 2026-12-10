@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EENG 386 Final — Study App</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // apply the saved theme before first paint (no flash)
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem("emag386.v1") || "{}");
+      var t = s.theme || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">∇×E</span> EENG 386 Final <span class="sub">Sat Dec 12</span></div>
+  <nav id="nav">
+    <a href="#/dash" data-r="dash">Dashboard</a>
+    <a href="#/learn" data-r="learn">Learn</a>
+    <a href="#/practice" data-r="practice">Practice</a>
+    <a href="#/mock" data-r="mock">Mock exam</a>
+    <a href="#/flash" data-r="flash">Flashcards</a>
+    <a href="#/viz" data-r="viz">Visualize</a>
+    <a href="#/smith" data-r="smith">Smith chart</a>
+    <a href="#/sheet" data-r="sheet">Equation sheet</a>
+  </nav>
+  <button id="themeBtn" class="btn ghost" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="foot">Built only from the EENG 386 course files. Every number was checked in Python (<code>verify/</code>). Works offline.</footer>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/contrib/auto-render.min.js"></script>
+<script src="data/bank.js"></script>
+<script src="data/learn.js"></script>
+<script src="data/sheet.js"></script>
+<script src="data/flash.js"></script>
+<script src="js/core.js"></script>
+<script src="js/qcard.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/mock.js"></script>
+<script src="js/flash.js"></script>
+<script src="js/viz.js"></script>
+<script src="js/smith.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
